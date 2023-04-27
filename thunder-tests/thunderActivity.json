@@ -8,9 +8,28 @@
     "method": "GET",
     "sortNum": 0,
     "created": "2023-04-26T18:42:28.714Z",
-    "modified": "2023-04-26T21:02:36.681Z",
+    "modified": "2023-04-27T18:47:14.327Z",
     "headers": [],
     "params": [],
+    "tests": []
+  },
+  {
+    "_id": "ec7bd84c-57d2-4471-91ee-40b8b6e22409",
+    "colId": "history",
+    "containerId": "",
+    "name": "http://localhost:3001/products Copy",
+    "url": "http://localhost:3001/products",
+    "method": "POST",
+    "sortNum": 0,
+    "created": "2023-04-26T18:42:28.714Z",
+    "modified": "2023-04-27T18:48:02.891Z",
+    "headers": [],
+    "params": [],
+    "body": {
+      "type": "json",
+      "raw": "{\n  \"name\": \"ProdutoX\"\n}",
+      "form": []
+    },
     "tests": []
   }
 ]

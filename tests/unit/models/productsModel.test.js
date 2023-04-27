@@ -14,7 +14,7 @@ describe('testando camada de model', () => {
       const result = await productsModel.getAll();
 
       expect(result).to.be.an('array')
-      expect(result[0]).to.have.length(3);
+      expect(result).to.have.length(3);
     })
     it('getById retorna o produto', async () => {
       sinon.stub(connection, 'execute').resolves([[onlyOne]]);

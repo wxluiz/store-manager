@@ -11,7 +11,13 @@ const getById = async (id) => {
   return { type: null, message: product };
 };
 
+const registerProduct = async (newProduct) => {
+  const product = await productsModel.registerProduct(newProduct);
+  return { type: null, message: product };
+};
+
 module.exports = {
   getAll,
   getById,
+  registerProduct,
 };
