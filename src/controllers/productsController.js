@@ -15,6 +15,14 @@ const getById = async (req, res) => {
 const registerProduct = async (req, res) => {
   const product = req.body;
   const result = await productsService.registerProduct(product);
+  if (result.type === 'MISSING_KEY') return res.status(400).json({ message: '"name" is required' });
+  if (result.type === 'INVALID_VALUE') {
+  return res.status(422).json(
+    {
+      message: '"name" length must be at least 5 characters long',
+    },
+); 
+}
   return res.status(201).json(result.message);
 };
 

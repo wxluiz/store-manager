@@ -1,4 +1,5 @@
 const productsModel = require('../models/productsModel');
+const schema = require('./validations/validationInputs');
 
 const getAll = async () => {
   const result = await productsModel.getAll();
@@ -12,6 +13,10 @@ const getById = async (id) => {
 };
 
 const registerProduct = async (newProduct) => {
+  const { name } = newProduct;
+  if (!name) return { type: 'MISSING_KEY', message: '' };
+  const error = schema.validateNewProduct(newProduct);
+  if (error.type) return error;
   const product = await productsModel.registerProduct(newProduct);
   return { type: null, message: product };
 };
