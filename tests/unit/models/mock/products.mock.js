@@ -8,7 +8,15 @@ const onlyOne = [
   { id: 1, name: 'Martelo de Thor' },
 ]
 
+const newProduct = {
+  name: "ProdutoX",
+}
+
+const productWithId = { id: 3, name: 'ProdutoX' }
+
 module.exports = {
   getAllMock,
   onlyOne,
+  newProduct,
+  productWithId,
 };

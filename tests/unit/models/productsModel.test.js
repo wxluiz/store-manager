@@ -3,7 +3,7 @@ const sinon = require('sinon');
 
 const connection = require('../../../src/models/connection');
 const productsModel = require('../../../src/models/productsModel');
-const { getAllMock, onlyOne } = require('./mock/products.mock');
+const { getAllMock, onlyOne, newProduct } = require('./mock/products.mock');
 
 describe('testando camada de model', () => {
   describe('casos de sucesso', () => {
@@ -23,6 +23,13 @@ describe('testando camada de model', () => {
 
       expect(result).to.be.equal(onlyOne);
       expect(result).to.be.an('array');
+    })
+    it('cadastrando um produto', async () => {
+      sinon.stub(connection, 'execute').resolves([{ insertId: 42 }]);
+
+      const result = await productsModel.registerProduct(newProduct);
+
+      expect(result.id).to.equal(42)
     })
   })
 })
