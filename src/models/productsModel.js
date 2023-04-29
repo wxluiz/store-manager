@@ -21,9 +21,10 @@ const registerProduct = async ({ name }) => {
 };
 
 const exclude = async (id) => {
-  await connection.execute('DELETE FROM StoreManager.products AS p WHERE id = ?', [id]);
-
-  return true;
+  const [deleted] = await connection.execute(
+    'DELETE FROM StoreManager.products AS p WHERE id = ?', [id],
+  );
+  return deleted;
 };
 
 module.exports = {

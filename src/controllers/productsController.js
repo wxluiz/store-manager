@@ -28,7 +28,8 @@ const registerProduct = async (req, res) => {
 
 const exclude = async (req, res) => {
   const { id } = req.params;
-  await productsService.exclude(id);
+  const result = await productsService.exclude(id);
+  if (result.type) return res.status(404).json({ message: 'Product not found' });
   return res.status(204).json();
 };
 

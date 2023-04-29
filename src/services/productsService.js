@@ -23,7 +23,12 @@ const registerProduct = async (newProduct) => {
 
 const exclude = async (id) => {
   const deletedProduct = await productsModel.exclude(id);
-  return deletedProduct;
+  if (deletedProduct.affectedRows === 0) {
+  return {
+    type: 'PRODUCT_NOT_FOUND', message: 'Product not found',
+  }; 
+}
+  return { type: null, message: deletedProduct };
 };
 
 module.exports = {
