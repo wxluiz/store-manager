@@ -26,8 +26,15 @@ const registerProduct = async (req, res) => {
   return res.status(201).json(result.message);
 };
 
+const exclude = async (req, res) => {
+  const { id } = req.params;
+  await productsService.exclude(id);
+  return res.status(204).json();
+};
+
 module.exports = {
   getAll,
   getById,
   registerProduct,
+  exclude,
 };

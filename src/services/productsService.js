@@ -21,8 +21,14 @@ const registerProduct = async (newProduct) => {
   return { type: null, message: product };
 };
 
+const exclude = async (id) => {
+  const deletedProduct = await productsModel.exclude(id);
+  return deletedProduct;
+};
+
 module.exports = {
   getAll,
   getById,
   registerProduct,
+  exclude,
 };
