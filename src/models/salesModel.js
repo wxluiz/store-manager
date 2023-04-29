@@ -21,7 +21,16 @@ const getById = async (id) => {
   return result;
 };
 
+const exclude = async (id) => {
+  const [deleted] = await connection.execute(
+    'DELETE FROM StoreManager.sales AS s WHERE s.id = ?', [id],
+  );
+  console.log(deleted);
+  return deleted;
+};
+
 module.exports = {
   getAll,
   getById,
+  exclude,
 };

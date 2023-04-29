@@ -11,7 +11,18 @@ const getById = async (id) => {
   return { type: null, message: sale };
 };
 
+const exclude = async (id) => {
+  const deletedProduct = await salesModel.exclude(id);
+  if (deletedProduct.affectedRows === 0) {
+  return {
+    type: 'PRODUCT_NOT_FOUND', message: 'Sale not found',
+  }; 
+}
+  return { type: null, message: deletedProduct };
+};
+
 module.exports = {
   getAll,
   getById,
+  exclude,
 };
